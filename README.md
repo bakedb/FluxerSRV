@@ -1,6 +1,6 @@
 # FluxerSRV
 
-**FluxerSRV** is a custom, lightweight Minecraft plugin designed to bridge your Minecraft server with the [Fluxer.app](https://fluxer.app) platform. 
+**FluxerSRV** is a custom, lightweight Minecraft plugin designed to bridge your Minecraft server with the [Fluxer](https://fluxer.app) platform. 
 
 Built from the ground up as a standalone alternative to bulky Discord bridge plugins, FluxerSRV connects directly to the Fluxer WebSocket Gateway and REST API to provide seamless, real-time communication between your players and your Fluxer community.
 
@@ -23,6 +23,7 @@ Built from the ground up as a standalone alternative to bulky Discord bridge plu
    * Use the OAuth2/Bot Invite URL generator to invite the bot to your server with `View Channels` and `Send Messages` permissions.
 4. **Configure the Plugin**:
    * Open `plugins/FluxerSRV/config.yml`.
+   * Set the URL of your Fluxer instance.
    * Paste your Fluxer bot token into the `botToken` field.
    * Set your `global` and `console` channel IDs.
 5. **Restart the Server**: Restart your Minecraft server. The bot will automatically come online and bridge your server!

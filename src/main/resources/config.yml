@@ -1,5 +1,8 @@
 # FluxerSRV Configuration File
 
+# What instance to connect to
+instanceURL: "fluxer.app"
+
 # Bot Token from Fluxer
 botToken: "Bot Token_Here"
 

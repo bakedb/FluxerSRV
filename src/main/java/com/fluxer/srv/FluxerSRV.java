@@ -12,6 +12,7 @@ public class FluxerSRV extends JavaPlugin {
 
     private String mainChannelId;
     private String consoleChannelId;
+    private String baseURL;
 
     private com.fluxer.srv.logging.FluxerConsoleAppender consoleAppender;
 
@@ -20,11 +21,18 @@ public class FluxerSRV extends JavaPlugin {
         saveDefaultConfig();
 
         String token = getConfig().getString("botToken");
+        baseUrl = getConfig().getString("instanceURL");
         mainChannelId = getConfig().getString("channels.global");
         consoleChannelId = getConfig().getString("channels.console");
 
         if (token == null || token.isEmpty() || token.equals("Bot Token_Here")) {
             getLogger().severe("Bot token is not set! Please configure it in config.yml");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        if (baseURL == null || baseURL.isEmpty() || baseURL.equals("Bot Token_Here")) {
+            getLogger().severe("Base URL is not set! Please configure it in config.yml");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -121,5 +129,9 @@ public class FluxerSRV extends JavaPlugin {
 
     public String getConsoleChannelId() {
         return consoleChannelId;
+    }
+
+    public String getBaseURL() {
+        return baseURL;
     }
 }

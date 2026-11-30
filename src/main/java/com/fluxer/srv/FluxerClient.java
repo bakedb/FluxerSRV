@@ -5,12 +5,15 @@ import com.google.gson.JsonObject;
 import com.neovisionaries.ws.client.*;
 import okhttp3.OkHttpClient;
 
+import org.bukkit.plugin.java.JavaPlugin;
+
 import java.util.Timer;
 import java.util.TimerTask;
 import java.util.logging.Logger;
 
 public class FluxerClient {
-    private static final String GATEWAY_URL = "wss://gateway.fluxer.app/?v=1&encoding=json";
+    String baseURL = FluxerSRV.getBaseURL();
+    private static final String GATEWAY_URL = "wss://gateway." + baseURL + "/?v=1&encoding=json";
     private static final Gson GSON = new Gson();
 
     private final String token;
